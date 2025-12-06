@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yardım Kuruluşu Bağış Sistemi</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#f4f6fb;color:#222;}
+header{
+background:#0257c0;
+color:#fff;
+padding:15px 30px;
+display:flex;align-items:center;justify-content:space-between;
+position:sticky;top:0;z-index:999;
+}
+header img{height:55px;border-radius:8px;margin-right:10px;}
+nav a{color:#fff;margin-left:15px;text-decoration:none;font-size:15px;}
+nav a:hover{text-decoration:underline;}
+.btn-login{background:#fff;color:#0257c0;border-radius:20px;padding:8px15px;border:none;cursor:pointer;}
+.btn-login:hover{background:#dfefff;}
+
+.hero{
+padding:50px 8%;
+display:flex;flex-wrap:wrap;justify-content:space-between;
+background:linear-gradient(135deg,#dbebff,#ffffff);
+}
+.hero h1{font-size:30px;margin-bottom:12px;color:#0A2A52;font-weight:bold;}
+.hero p{font-size:15px;color:#374957;margin-bottom:15px;}
+
+main{padding:30px 8%;}
+h2{margin-bottom:10px;color:#0A2A52;}
+.section-desc{margin-bottom:18px;color:#49576A;}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;}
+.service-card{background:#fff;padding:14px;border-radius:10px;box-shadow:0 4px 15px #0001; }
+.service-card h3{color:#0A2A52;font-size:16px;margin-bottom:4px;}
+
+.badge{background:#0257c0;color:#fff;padding:3px 8px;border-radius:15px;font-size:11px;margin-left:5px;}
+
+.iban-box{background:#0A2A52;color:#fff;padding:15px;border-radius:12px;font-size:14px;margin-top:10px;}
+
+#userPanel{
+display:none;
+background:#fff;padding:20px;border-radius:12px;box-shadow:0 0 20px #0002;
+}
+
+.upload-box{border:2px dashed #6997ff;padding:15px;border-radius:12px;background:#eef5ff;}
+.media-preview{margin-top:15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;}
+.media-item{background:#000;border-radius:12px;padding:6px;color:#fff;}
+.media-item img,.media-item video{width:100%;border-radius:10px;max-height:200px;object-fit:cover;}
+
+footer{text-align:center;padding:20px;color:#444;background:#fff;border-top:1px solid #ddd;margin-top:30px;}
+
+/* Login Window */
+.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;z-index:1000;}
+.modal{background:#fff;padding:20px;border-radius:12px;width:300px;}
+.modal input{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:6px;}
+.modal button{margin-top:12px;width:100%;padding:8px;border:none;border-radius:8px;background:#0257c0;color:#fff;font-size:15px;}
+.modal button:hover{background:#003c86;}
+.error{color:red;font-size:14px;margin-top:5px;display:none;}
+</style>
+</head>
+
+<body>
+<header>
+<div style="display:flex;align-items:center;">
+<img src="logo.png">
+<div><b>YARDIM VAKFI PLATFORMU</b><br><small>Global Bağış – Destek Merkezi</small></div>
+</div>
+
+<nav>
+<a href="#services">Hizmetler</a>
+<a href="#donations">Bağış</a>
+<a href="#userPanel">Panel</a>
+<button class="btn-login" id="loginOpen">Giriş Yap</button>
+</nav>
+</header>
+
+<section class="hero">
+<div style="max-width:550px;">
+<h1>Her Bağış Bir Hayat Değiştirir</h1>
+<p>Yetimhane, afet yardımı, barınma, burs destekleri ve sokak hayvanları için bağış toplayan kurumsal sistem.</p>
+<p>Bağışlar IBAN, Mobil Ödeme, Kredi Kartı ve Uluslararası Fon ile alınabilir.</p>
+<button class="btn-login" id="loginOpen2">Panele Giriş Yap</button>
+</div>
+</section>
+
+<main>
+<section id="services">
+<h2>🌍 Tüm Hizmetlerimiz</h2>
+<p class="section-desc">Platformdaki aktif destek alanları:</p>
+<div class="services-grid">
+<div class="service-card"><h3>Afet Yardımı</h3><span class="badge">Acil</span></div>
+<div class="service-card"><h3>Yetimhane Destek</h3><span class="badge">Çocuk</span></div>
+<div class="service-card"><h3>Gıda & Giyim Yardımı</h3><span class="badge">Sosyal</span></div>
+<div class="service-card"><h3>Öğrenci Burs</h3><span class="badge">Eğitim</span></div>
+<div class="service-card"><h3>Sağlık Tedavi</h3><span class="badge">Medikal</span></div>
+<div class="service-card"><h3>Sokak Hayvanları</h3><span class="badge">Barınak</span></div>
+<div class="service-card"><h3>Şeffaf Proje Takibi</h3><span class="badge">Denetim</span></div>
+</div>
+</section>
+
+<section id="donations">
+<h2>💰 Bağış Yöntemleri</h2>
+<div class="iban-box">
+GENEL IBAN: <b>TR00 0000 0000 0000 0000 0000 00</b><br>
+AFET IBAN : <b>TR00 0000 0000 0000 0000 0000 01</b>
+</div>
+</section>
+
+<section id="userPanel">
+<h2>📁 Kullanıcı Paneli</h2>
+<div class="upload-box">
+<input type="file" id="mediaInput" multiple accept="image/,video/">
+</div>
+<div class="media-preview" id="mediaPreview"></div>
+</section>
+</main>
+
+<footer>© Yardım Platformu – Tüm Haklar Saklıdır</footer>
+
+<div class="modal-backdrop" id="loginModal">
+<div class="modal">
+<h3>Giriş Paneli</h3>
+<input placeholder="Kullanıcı adı" id="username">
+<input placeholder="Şifre" type="password" id="password">
+<div class="error" id="loginError">Hatalı giriş</div>
+<button id="loginBtn">Giriş Yap</button>
+</div>
+</div>
+
+<script>
+const USER="atalay", PASS="123456";
+let loginModal=document.getElementById("loginModal");
+
+document.getElementById("loginOpen").onclick=()=>loginModal.style.display="flex";
+document.getElementById("loginOpen2").onclick=()=>loginModal.style.display="flex";
+
+document.getElementById("loginBtn").onclick=()=>{
+let u=document.getElementById("username").value;
+let p=document.getElementById("password").value;
+if(u===USER&&p===PASS){
+loginModal.style.display="none";
+document.getElementById("userPanel").style.display="block";
+}else{
+document.getElementById("loginError").style.display="block";
+}
+};
+
+mediaInput.onchange=()=>{
+mediaPreview.innerHTML="";
+[...mediaInput.files].forEach(f=>{
+let url=URL.createObjectURL(f);
+mediaPreview.innerHTML+=`
+<div class="media-item">
+${f.type.startsWith("video")?<video src="${url}" controls></video>:<img src="${url}">}
+<div>${f.name}</div>
+</div>`;
+});
+};
+</script>
+</body>
+</html>
